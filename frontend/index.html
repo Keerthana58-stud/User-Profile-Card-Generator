@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCard // Modern Profile Card Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-id-card"></i></span>
+                <span class="logo-text">Pro<span class="highlight">Card</span></span>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Sidebar: Form and Recent Profiles -->
+            <section class="workspace-sidebar">
+                <!-- Generator Form Card -->
+                <div class="glass-panel form-panel">
+                    <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Card Details</h2>
+                    <form id="profile-form" novalidate>
+                        <!-- Full Name -->
+                        <div class="input-group">
+                            <label for="input-name">Full Name <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user field-icon"></i>
+                                <input type="text" id="input-name" placeholder="e.g. Alex Morgan" required maxlength="50">
+                            </div>
+                            <span class="error-msg" id="error-name"></span>
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="input-group">
+                            <label for="input-bio">Bio / About <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-comment-dots field-icon field-icon-textarea"></i>
+                                <textarea id="input-bio" placeholder="Tell us about yourself..." required maxlength="250" rows="3"></textarea>
+                            </div>
+                            <div class="char-count"><span id="bio-char-count">0</span> / 250</div>
+                            <span class="error-msg" id="error-bio"></span>
+                        </div>
+
+                        <!-- Profile Image URL -->
+                        <div class="input-group">
+                            <label for="input-avatar">Profile Image URL (Optional)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-image field-icon"></i>
+                                <input type="url" id="input-avatar" placeholder="e.g. https://images.unsplash.com/...">
+                            </div>
+                            <span class="error-msg" id="error-avatar"></span>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="input-group">
+                            <label for="input-skills">Skills (Comma separated) <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-code field-icon"></i>
+                                <input type="text" id="input-skills" placeholder="e.g. React, Python, UI Design, CSS" required>
+                            </div>
+                            <span class="error-msg" id="error-skills"></span>
+                        </div>
+
+                        <!-- Social Links Header -->
+                        <div class="accordion-header" id="socials-accordion-btn">
+                            <span><i class="fa-solid fa-share-nodes"></i> Social Links (Optional)</span>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        
+                        <!-- Social Links Body -->
+                        <div class="accordion-body" id="socials-accordion-body">
+                            <div class="input-group">
+                                <label for="social-github"><i class="fa-brands fa-github social-label-icon"></i> GitHub Handle / URL</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="social-github" placeholder="e.g. alexmorgan">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="social-linkedin"><i class="fa-brands fa-linkedin-in social-label-icon"></i> LinkedIn Username / URL</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="social-linkedin" placeholder="e.g. alex-morgan">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="social-twitter"><i class="fa-brands fa-twitter social-label-icon"></i> Twitter / X Handle</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="social-twitter" placeholder="e.g. alex_codes">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="social-instagram"><i class="fa-brands fa-instagram social-label-icon"></i> Instagram Username</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="social-instagram" placeholder="e.g. alex_snaps">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="social-website"><i class="fa-solid fa-globe social-label-icon"></i> Personal Website</label>
+                                <div class="input-wrapper">
+                                    <input type="url" id="social-website" placeholder="e.g. https://alexmorgan.dev">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submit-btn" class="primary-btn">
+                            <span class="btn-text">Generate Card</span>
+                            <span class="btn-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- History Container -->
+                <div class="glass-panel history-panel">
+                    <div class="history-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Cards</h3>
+                        <button id="clear-history-btn" class="text-btn">Clear All</button>
+                    </div>
+                    <div class="history-list" id="history-list-container">
+                        <!-- History items will be injected here -->
+                        <div class="empty-history-msg">No profiles generated yet. Your recent designs will appear here.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Workspace -->
+            <section class="workspace-preview">
+                <div class="preview-actions">
+                    <div class="theme-picker">
+                        <span class="picker-label">Card Theme:</span>
+                        <div class="theme-chips">
+                            <button class="theme-chip active" data-theme-id="sunset" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);" title="Sunset Pink"></button>
+                            <button class="theme-chip" data-theme-id="aurora" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);" title="Aurora Teal"></button>
+                            <button class="theme-chip" data-theme-id="cosmic" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" title="Cosmic Purple"></button>
+                            <button class="theme-chip" data-theme-id="amber" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);" title="Amber Flare"></button>
+                            <button class="theme-chip" data-theme-id="neon-dark" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);" title="Neon Cyber"></button>
+                        </div>
+                        <button id="random-theme-btn" class="icon-btn-small" title="Randomize Theme">
+                            <i class="fa-solid fa-dice"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Profile Card Container (target for html2canvas) -->
+                <div class="card-outer-wrap">
+                    <div id="profile-card" class="theme-sunset">
+                        <!-- Background Glow inside the card -->
+                        <div class="card-inner-glow"></div>
+                        
+                        <!-- Main Card Panel -->
+                        <div class="card-inner-content">
+                            <!-- Header / Card Badges or Top elements -->
+                            <div class="card-header-badge">
+                                <span class="status-badge"><i class="fa-solid fa-circle-check"></i> Verified Profile</span>
+                            </div>
+
+                            <!-- Avatar -->
+                            <div class="avatar-container">
+                                <div class="avatar-wrapper">
+                                    <img id="card-avatar" src="https://ui-avatars.com/api/?name=Alex+Morgan&background=6366f1&color=ffffff&size=150&bold=true" alt="Profile Picture" crossorigin="anonymous">
+                                    <!-- Avatar loading placeholder -->
+                                    <div class="avatar-loader" id="avatar-loader">
+                                        <i class="fa-solid fa-spinner fa-spin"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- User Info -->
+                            <div class="user-info">
+                                <h1 id="card-name" class="user-name">Alex Morgan</h1>
+                                <p id="card-bio" class="user-bio">Creative UI Designer & Frontend Developer. Building interfaces that tell stories and engage users across digital platforms.</p>
+                            </div>
+
+                            <!-- Skills Badges -->
+                            <div class="skills-section">
+                                <h3 class="section-title">Expertise</h3>
+                                <div class="skills-container" id="card-skills">
+                                    <span class="skill-badge">UI/UX Design</span>
+                                    <span class="skill-badge">React</span>
+                                    <span class="skill-badge">Figma</span>
+                                    <span class="skill-badge">CSS Animations</span>
+                                </div>
+                            </div>
+
+                            <!-- Social Icons -->
+                            <div class="social-section">
+                                <div class="social-divider"></div>
+                                <div class="social-links-container" id="card-socials">
+                                    <a href="https://github.com" target="_blank" class="social-icon" id="card-social-github" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                                    <a href="https://linkedin.com" target="_blank" class="social-icon" id="card-social-linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="https://twitter.com" target="_blank" class="social-icon" id="card-social-twitter" title="Twitter / X"><i class="fa-brands fa-twitter"></i></a>
+                                    <a href="https://instagram.com" target="_blank" class="social-icon" id="card-social-instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="social-icon" id="card-social-website" title="Website"><i class="fa-solid fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Controls -->
+                <div class="preview-controls">
+                    <button id="download-btn" class="secondary-btn">
+                        <i class="fa-solid fa-download"></i> Download PNG
+                    </button>
+                    <button id="share-btn" class="secondary-btn">
+                        <i class="fa-solid fa-link"></i> Share Card
+                    </button>
+                    <button id="another-card-btn" class="primary-btn-accent hidden">
+                        <i class="fa-solid fa-circle-plus"></i> Create New Card
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span class="toast-icon" id="toast-icon"><i class="fa-solid fa-check"></i></span>
+            <span class="toast-message" id="toast-message">Action completed successfully!</span>
+        </div>
+    </div>
+
+    <!-- Global Fullscreen Loader -->
+    <div id="global-loader" class="global-loader-overlay hidden">
+        <div class="loader-content">
+            <div class="spinner-ring"></div>
+            <p>Generating your masterpiece...</p>
+        </div>
+    </div>
+
+    <!-- html2canvas library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
